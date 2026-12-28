@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { fetchCollection } from '../utils/api'
+import { fetchCollectionFromUrl } from '../utils/api'
 
 function Users() {
   const [users, setUsers] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const codespaceEndpoint = `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/users/`
+  const endpointUrl = import.meta.env.VITE_CODESPACE_NAME
+    ? codespaceEndpoint
+    : 'http://localhost:8000/api/users/'
 
   useEffect(() => {
     let active = true
 
-    fetchCollection('users')
+    fetchCollectionFromUrl(endpointUrl)
       .then((data) => {
         if (active) {
           setUsers(data)
@@ -31,7 +35,7 @@ function Users() {
     return () => {
       active = false
     }
-  }, [])
+  }, [endpointUrl])
 
   if (loading) {
     return <p>Loading users…</p>

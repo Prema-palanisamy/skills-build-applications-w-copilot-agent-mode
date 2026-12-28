@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { fetchCollection } from '../utils/api'
+import { fetchCollectionFromUrl } from '../utils/api'
 
 function Leaderboard() {
   const [leaders, setLeaders] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const codespaceEndpoint = `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/leaderboard/`
+  const endpointUrl = import.meta.env.VITE_CODESPACE_NAME
+    ? codespaceEndpoint
+    : 'http://localhost:8000/api/leaderboard/'
 
   useEffect(() => {
     let active = true
 
-    fetchCollection('leaderboard')
+    fetchCollectionFromUrl(endpointUrl)
       .then((data) => {
         if (active) {
           setLeaders(data)
@@ -31,7 +35,7 @@ function Leaderboard() {
     return () => {
       active = false
     }
-  }, [])
+  }, [endpointUrl])
 
   if (loading) {
     return <p>Loading leaderboard…</p>

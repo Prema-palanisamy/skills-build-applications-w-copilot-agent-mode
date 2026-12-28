@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { fetchCollection } from '../utils/api'
+import { fetchCollectionFromUrl } from '../utils/api'
 
 function Workouts() {
   const [workouts, setWorkouts] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const codespaceEndpoint = `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/workouts/`
+  const endpointUrl = import.meta.env.VITE_CODESPACE_NAME
+    ? codespaceEndpoint
+    : 'http://localhost:8000/api/workouts/'
 
   useEffect(() => {
     let active = true
 
-    fetchCollection('workouts')
+    fetchCollectionFromUrl(endpointUrl)
       .then((data) => {
         if (active) {
           setWorkouts(data)
@@ -31,7 +35,7 @@ function Workouts() {
     return () => {
       active = false
     }
-  }, [])
+  }, [endpointUrl])
 
   if (loading) {
     return <p>Loading workouts…</p>

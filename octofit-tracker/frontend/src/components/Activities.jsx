@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { fetchCollection } from '../utils/api'
+import { fetchCollectionFromUrl } from '../utils/api'
 
 function Activities() {
   const [activities, setActivities] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const codespaceEndpoint = `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/activities/`
+  const endpointUrl = import.meta.env.VITE_CODESPACE_NAME
+    ? codespaceEndpoint
+    : 'http://localhost:8000/api/activities/'
 
   useEffect(() => {
     let active = true
 
-    fetchCollection('activities')
+    fetchCollectionFromUrl(endpointUrl)
       .then((data) => {
         if (active) {
           setActivities(data)
@@ -31,7 +35,7 @@ function Activities() {
     return () => {
       active = false
     }
-  }, [])
+  }, [endpointUrl])
 
   if (loading) {
     return <p>Loading activities…</p>

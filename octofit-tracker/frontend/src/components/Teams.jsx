@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { fetchCollection } from '../utils/api'
+import { fetchCollectionFromUrl } from '../utils/api'
 
 function Teams() {
   const [teams, setTeams] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const codespaceEndpoint = `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/teams/`
+  const endpointUrl = import.meta.env.VITE_CODESPACE_NAME
+    ? codespaceEndpoint
+    : 'http://localhost:8000/api/teams/'
 
   useEffect(() => {
     let active = true
 
-    fetchCollection('teams')
+    fetchCollectionFromUrl(endpointUrl)
       .then((data) => {
         if (active) {
           setTeams(data)
@@ -31,7 +35,7 @@ function Teams() {
     return () => {
       active = false
     }
-  }, [])
+  }, [endpointUrl])
 
   if (loading) {
     return <p>Loading teams…</p>

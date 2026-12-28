@@ -37,4 +37,14 @@ export async function fetchCollection(endpoint) {
   return normalizeCollectionResponse(payload)
 }
 
+export async function fetchCollectionFromUrl(url) {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Request failed for ${url} (${response.status})`)
+  }
+
+  const payload = await response.json()
+  return normalizeCollectionResponse(payload)
+}
+
 export { getApiBaseUrl }
