@@ -9,6 +9,13 @@ const app = express();
 
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({
+    message: 'Octofit API is running',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
