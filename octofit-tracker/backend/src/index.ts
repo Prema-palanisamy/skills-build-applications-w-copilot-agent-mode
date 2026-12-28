@@ -1,21 +1,15 @@
-import express from 'express';
-import mongoose from 'mongoose';
+import app from './app';
+import { connectDatabase } from './config/database';
 
-const app = express();
 const port = 8000;
-const mongoUri = process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/octofit_db';
+const codespaceName = process.env.CODESPACE_NAME;
+const baseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
 
-app.use(express.json());
-
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
-
-mongoose
-  .connect(mongoUri)
+connectDatabase()
   .then(() => {
+    console.log('Connected to octofit_db');
     app.listen(port, () => {
-      console.log(`Octofit backend running on http://localhost:${port}`);
+      console.log(`Octofit backend running on ${baseUrl}`);
     });
   })
   .catch((error: unknown) => {
